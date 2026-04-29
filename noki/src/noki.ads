@@ -36,6 +36,15 @@ package Noki is
    subtype Pixels_NxM_T is Pixels_NxM_Vecs.Vector;
    subtype Texture_T is Pixels_NxM_T;
 
+   type Pt2_T is record
+      X : Float := 0.0;
+      Y : Float := 0.0;
+   end record;
+
+   type Transform_T is record
+      Pt : Pt2_T := (0.0, 0.0);
+   end record;
+
    Black     : Color_T := (0, 0, 0);
    Empty_Pix : Pixel_T := (Black, Black, ' ', False);
 
@@ -47,11 +56,19 @@ package Noki is
    Neon_Pink     : Color_T := (255, 102, 209);
 
    CSI : constant String := Character'Val (16#1B#) & '[';
-   function Clear_Screen return String is (CSI & "2J" & CSI & "H");
+
+   function Clear_Screen return String is
+      (CSI & "2J" & CSI & "H");
+
+   function Hide_Cursor return String is
+      (CSI & "?25l");
+
+   function Show_Cursor return String is
+      (CSI & "?25h");
 
    procedure Log (S : String);
    procedure Draw (P : Pixel_T);
-   procedure Render (T : Texture_T);
+   procedure Render (T : Texture_T; P : Pt2_T);
 
    type Cmd_T is (Enter, Quit, Undefined);
 
